@@ -74,11 +74,11 @@ def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
     # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "O(n^3)",
     }
 
 
@@ -98,7 +98,11 @@ def big_o_witness() -> tuple[float, int]:
       - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+    student_file = Path(__file__).resolve().parent / "student.json"
+    student_id = str(json.loads(student_file.read_text(encoding="utf-8")).get("student_id", "")).strip()
+    p = get_student_params(student_id)
+    return (p["a1"] + p["b1"] + p["d1"], 1)
+
 
 
 def big_omega_witness() -> tuple[float, int]:
@@ -109,8 +113,10 @@ def big_omega_witness() -> tuple[float, int]:
       - t_Omega(n) >= c * n^3 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
-
+    student_file = Path(__file__).resolve().parent / "student.json"
+    student_id = str(json.loads(student_file.read_text(encoding="utf-8")).get("student_id", "")).strip()
+    p = get_student_params(student_id)
+    return (1, p["b2"])
 
 def big_theta_witness() -> tuple[float, float, int]:
     """Return (c1, c2, n0) proving t_Theta(n) = a3*n^2 - b3*n + d3 is in Theta(n^2).
@@ -120,7 +126,10 @@ def big_theta_witness() -> tuple[float, float, int]:
       - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
+    student_file = Path(__file__).resolve().parent / "student.json"
+    student_id = str(json.loads(student_file.read_text(encoding="utf-8")).get("student_id", "")).strip()
+    p = get_student_params(student_id)
+    return (p["a3"] + p["d3"], 1, p["b3"])
 
 
 def _print_personalized_equations() -> None:
